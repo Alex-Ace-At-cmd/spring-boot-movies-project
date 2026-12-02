@@ -3,9 +3,9 @@ package com.example.demo.controller;
 
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
-import com.example.demo.model.UserForm;
 import com.example.demo.repository.RoleRepository;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.RoleService;
 import com.example.demo.service.UserDetailsServiceImpl;
 import jakarta.validation.Valid;
 import com.example.demo.model.Movie;
@@ -28,17 +28,15 @@ public class MovieController {
 
     private final MovieService movieService;
     private final UserDetailsServiceImpl userDetailsService;
-    private final RoleRepository roleRepository;
-    private final UserRepository userRepository;
+    private final RoleService roleService;
 
 
     public MovieController(MovieService movieService, UserDetailsServiceImpl userDetailsService,
-                           RoleRepository roleRepository, PasswordEncoder passwordEncoder,
-                           UserRepository userRepository) {
+                           RoleService roleService) {
         this.movieService = movieService;
         this.userDetailsService = userDetailsService;
-        this.roleRepository = roleRepository;
-        this.userRepository = userRepository;
+
+        this.roleService = roleService;
     }
 
     @GetMapping
@@ -106,18 +104,19 @@ public class MovieController {
     @GetMapping("/users/new")
     public String newUser(Model model) {
         model.addAttribute("newUser", new User());
-        model.addAttribute("allRoles", roleRepository.findAll());
+        model.addAttribute("allRoles", roleService.findAll());
         return "addUser";
     }
 
     @PostMapping("/users/add")
     public String addUser(@Valid @ModelAttribute("newUser") User user,
-                           BindingResult bindingResult) {
+                           BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("allRoles", roleService.findAll());
             return "addUser";
         }
         Set<Role> selectedRoles = new HashSet<>(
-                roleRepository.findAllById(user.getSelectedRoleIds())
+                roleService.findAllById(user.getSelectedRoleIds())
         );
 
         userDetailsService.registerUserByAdmin(
@@ -133,18 +132,7 @@ public class MovieController {
     @GetMapping("/users/editor/{id}")
     public String editUser(@PathVariable("id") Long id, Model model) {
 
-//        User user = userRepository.findById(id)
-//                .orElseThrow(() -> new RuntimeException("User not found"));
-//
-//        User form = new User();
-//        form.setUsername(user.getUsername());
-//        form.setPassword(user.getPassword());
-//        form.setEmail(user.getEmail());
-//
-//        form.setRoles(user.getRoles());
-
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        User user = userDetailsService.findById(id);
 
         User form = new User();
 
@@ -158,14 +146,15 @@ public class MovieController {
                         .collect(Collectors.toSet())
         );
         model.addAttribute("editUser", form);
-        model.addAttribute("allRoles", roleRepository.findAll());
+        model.addAttribute("allRoles", roleService.findAll());
         return "editUser";
     }
 
     @PostMapping("/users/edit/{id}")
-    public String updateUser(@Valid @PathVariable Long id, @ModelAttribute("editUser") User form,
-                              BindingResult bindingResult) {
+    public String updateUser(@PathVariable Long id, @Valid  @ModelAttribute("editUser") User form,
+                              BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("allRoles", roleService.findAll());
             return "editUser";
         }
         userDetailsService.updateUser(id, form);

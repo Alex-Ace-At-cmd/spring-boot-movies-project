@@ -24,7 +24,7 @@
         </form>
     </div>
 <h1>Edit user</h1>
-<form th:action="@{/admin/users/edit}" th:object="${editUser}" method="post">
+<form th:action="@{/admin/users/edit{id}(id=${editUser.id})}" th:object="${editUser}" method="post">
     <label>Username</label>
     <input type="text" th:field="*{username}" placeholder="Name">
     <br><br>

@@ -14,7 +14,12 @@
         <div class="p-2 pb-3 mb-4">
             <span>
                 User:
-                <b><span sec:authentication="name"></span></b>
+                <b>
+                <a th:href="@{/user/profile}"
+                   class="btn-outline theme-accent">
+                    <span sec:authentication="name"></span>
+                </a>
+                </b>
             </span>
         </div>
         <form th:action="@{/logout}"
@@ -41,11 +46,7 @@
     </thead>
     <tbody>
     <tr th:each="user: ${users}">
-        <td>
-        <a th:href="@{/user/{id}(id=${user.id})}" class="btn-outline theme-accent">
-            <span th:text="${user.username}"></span>
-        </a>
-        </td>
+        <td th:text="${user.username}"></td>
         <td th:text="${user.email}"></td>
         <td>
             <span th:each="role : ${user.roles}"

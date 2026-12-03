@@ -15,7 +15,11 @@
             <div class="p-2 pb-3 mb-4">
             <span>
                 User:
-                <b><span sec:authentication="name"></span></b>
+                <b><a th:href="@{/user/profile}"
+                      class="btn-outline theme-accent">
+                    <span sec:authentication="name"></span>
+                </a>
+                </b>
             </span>
             </div>
             <form th:action="@{/logout}"

@@ -22,7 +22,7 @@ public class HomeController {
         return "redirect:/user";
     }
 
-    @GetMapping("/user{id}")
+    @GetMapping("/user/{id}")
     public String userPage(Model model, Principal principal) {
         User user = userDetailsService.findUserByName(principal.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));

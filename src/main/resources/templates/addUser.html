@@ -54,8 +54,9 @@
         <div th:each="role : ${allRoles}">
             <label>
                 <input type="checkbox"
-                       th:field="*{selectedRoleIds}"
-                       th:value="${role.id}">
+                       th:value="${role.id}"
+                       th:field="*{selectedRoleIds}">
+
 
                 <span th:text="${role.role}"></span>
             </label>

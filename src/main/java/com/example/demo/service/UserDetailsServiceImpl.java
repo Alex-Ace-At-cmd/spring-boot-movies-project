@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -95,6 +96,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     public void updateUser(Long id, User user) {
         User userUpdate = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
         userUpdate.setUsername(user.getUsername());
 
         if (user.getPassword() != null && !user.getPassword().isBlank()) {
@@ -105,7 +107,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
         userUpdate.setEmail(user.getEmail());
 
-        userUpdate.setRoles((Set<Role>) roleRepository.findAllById(user.getSelectedRoleIds()));
+        Set<Role> role = new HashSet<>(roleRepository.findAllById(user.getSelectedRoleIds()));
+
+        userUpdate.setRoles(role);
 
         userRepository.save(userUpdate);
     }

@@ -26,14 +26,12 @@
 
 <h1>User</h1>
 
-<table class="table-striped">
+<table class="table table-striped">
     <thead>
     <tr>
         <th>Name</th>
-        <th>Password</th>
         <th>Email</th>
         <th>Role</th>
-
         <th>Edit</th>
 
     </tr>
@@ -43,16 +41,14 @@
     <tr th:each="user: ${user}">
         <td th:text="${user.username}"></td>
         <td th:text="${user.email}"></td>
-        <td th:text="${user.roles}">
-            <span th:each="role : ${user.roles}"
-                                          class="badge bg-secondary me-1"
-                                          th:text="${role.role}">
-            </span></td>
         <td>
-
+            <span th:each="role : ${user.roles}"
+                class="badge bg-secondary me-1"
+                th:text="${role.role}">
+            </span>
         </td>
         <td>
-            <a th:href="@{/admin/users/editor/{id}(id=${user.id})}">
+            <a th:href="@{/admin/users/editor/{id}(id=${user.id})}" class="btn-outline theme-accent">
                 edit
             </a>
         </td>

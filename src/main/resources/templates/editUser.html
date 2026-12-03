@@ -24,7 +24,7 @@
         </form>
     </div>
 <h1>Edit user</h1>
-<form th:action="@{/admin/users/edit{id}(id=${editUser.id})}" th:object="${editUser}" method="post">
+<form th:action="@{/admin/users/edit/{id}(id=${editUser.id})}" th:object="${editUser}" method="post">
     <label>Username</label>
     <input type="text" th:field="*{username}" placeholder="Name">
     <br><br>
@@ -34,7 +34,8 @@
     <br><br>
 
     <label>Password</label>
-    <input type="password" th:field="*{password}" placeholder="Password">
+    <input type="password" name="password"
+           id="password" placeholder="Password">
     <br><br>
     <span th:if="${#fields.hasErrors('password')}"
           th:errors="*{password}"
@@ -54,8 +55,8 @@
         <div th:each="role : ${allRoles}">
             <label>
                 <input type="checkbox"
-                       th:field="*{selectedRoleIds}"
-                       th:value="${role.id}">
+                       th:value="${role.id}"
+                       th:field="*{selectedRoleIds}">
 
                 <span th:text="${role.role}"></span>
             </label>

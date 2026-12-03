@@ -136,6 +136,7 @@ public class MovieController {
 
         User form = new User();
 
+        form.setId(user.getId());
         form.setUsername(user.getUsername());
         form.setEmail(user.getEmail());
 

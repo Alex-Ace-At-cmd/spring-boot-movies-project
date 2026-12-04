@@ -24,7 +24,7 @@
         </form>
     </div>
     <h1>Edit movie</h1>
-    <form th:action="@{/admin/edit}" th:object="${editMovie}" method="post">
+    <form th:action="@{/movies/edit}" th:object="${editMovie}" method="post">
         <label>Name</label>
         <input type="text" th:field="*{name}" placeholder="Name">
         <br><br>
@@ -50,7 +50,7 @@
         <br><br>
 
         <input type="hidden" th:field="*{id}">
-        <a th:href="@{/admin}" class="btn-outline theme-accent">
+        <a th:href="@{/movies}" class="btn-outline theme-accent">
             Go back
         </a>
         <button type="submit" class="theme-accent btn-solid btn-styled">Edit</button>

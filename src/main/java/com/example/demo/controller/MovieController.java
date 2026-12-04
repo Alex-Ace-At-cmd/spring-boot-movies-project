@@ -23,7 +23,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Controller
-@RequestMapping("/admin")
 public class MovieController {
 
     private final MovieService movieService;
@@ -39,76 +38,81 @@ public class MovieController {
         this.roleService = roleService;
     }
 
-    @GetMapping
+    @GetMapping("/admin")
+    public String homeAdmin() {
+        return "redirect:/movies";
+    }
+
+    @GetMapping("/movies")
     public String movies(Model model) {
         model.addAttribute("movies", movieService.getAllMovies());
         model.addAttribute("newMovie", new Movie());
         return "movies";
     }
 
-    @PostMapping("/delete/{id}")
+    @PostMapping("/movies/delete/{id}")
     public String deleteMovie(@PathVariable("id") Long id) {
         movieService.removeMovieById(id);
-        return "redirect:/admin";
+        return "redirect:/movies";
     }
 
-    @GetMapping("/new")
+    @GetMapping("/movies/new")
     public String newMovie(Model model) {
         model.addAttribute("newMovie", new Movie());
         return "add";
     }
 
-    @PostMapping("/add")
+    @PostMapping("/movies/add")
     public String addMovie(@Valid @ModelAttribute("newMovie") Movie movies,
                            BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return "add";
         }
         movieService.saveMovie(movies);
-        return "redirect:/admin";
+        return "redirect:/movies";
     }
 
 
-    @GetMapping("/editor/{id}")
+    @GetMapping("/movies/editor/{id}")
     public String editMovie(@PathVariable("id") Long id, Model model) {
         Movie movie = movieService.getMovie(id);
         model.addAttribute("editMovie", movie);
         return "edit";
     }
 
-    @PostMapping("/edit")
+    @PostMapping("/movies/edit")
     public String updateMovie(@Valid @ModelAttribute("editMovie") Movie movies,
                               BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return "edit";
         }
         movieService.updateMovie(movies);
-        return "redirect:/admin";
+        return "redirect:/movies";
     }
 
 
 
-    @GetMapping("/users")
+    @GetMapping("/admin/users")
     public String users(Model model) {
         model.addAttribute("users",userDetailsService.findAllUsers());
         model.addAttribute("newUser", new User());
         return "users";
     }
 
-    @PostMapping("/users/delete/{id}")
+    @PostMapping("/admin/users/delete/{id}")
     public String deleteUser(@PathVariable("id") Long id) {
         userDetailsService.deleteUserById(id);
         return "redirect:/admin/users";
     }
 
-    @GetMapping("/users/new")
+    @GetMapping("/admin/users/new")
     public String newUser(Model model) {
         model.addAttribute("newUser", new User());
         model.addAttribute("allRoles", roleService.findAll());
         return "addUser";
     }
 
-    @PostMapping("/users/add")
+    @PostMapping("/admin/users/add")
     public String addUser(@Valid @ModelAttribute("newUser") User user,
                            BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
@@ -129,7 +133,7 @@ public class MovieController {
         return "redirect:/admin/users";
     }
 
-    @GetMapping("/users/editor/{id}")
+    @GetMapping("/admin/users/editor/{id}")
     public String editUser(@PathVariable("id") Long id, Model model) {
 
         User user = userDetailsService.findById(id);
@@ -151,7 +155,7 @@ public class MovieController {
         return "editUser";
     }
 
-    @PostMapping("/users/edit/{id}")
+    @PostMapping("/admin/users/edit/{id}")
     public String updateUser(@PathVariable Long id, @Valid  @ModelAttribute("editUser") User form,
                               BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {

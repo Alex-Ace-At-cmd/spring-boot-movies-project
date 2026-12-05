@@ -20,10 +20,11 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "redirect:/user/{id}";
+        return "redirect:/user";
     }
 
-    @GetMapping("/user/{id}")
+
+    @GetMapping("/user")
     public String userPage(Model model, Principal principal) {
         User user = userDetailsService.findUserByName(principal.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));

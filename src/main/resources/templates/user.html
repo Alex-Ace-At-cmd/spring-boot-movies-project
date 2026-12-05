@@ -15,13 +15,13 @@
                 User:
                 <b><span sec:authentication="name"></span></b>
             </span>
-        </div>
         <form th:action="@{/logout}"
               method="post"
               style="display:inline; margin-left:10px">
             <input type="hidden" name="${_csrf.parameterName}"/>
             <button type="submit" class="btn-subtle theme-accent">Logout</button>
         </form>
+        </div>
     </div>
 
 <h1>User</h1>
@@ -32,7 +32,9 @@
         <th>Name</th>
         <th>Email</th>
         <th>Role</th>
+        <a sec:authorize="hasRole('ADMIN')">
         <th>Edit</th>
+        </a>
 
     </tr>
     </thead>
@@ -48,14 +50,14 @@
             </span>
         </td>
         <td>
-            <a th:href="@{/admin/users/editor/{id}(id=${user.id})}" class="btn-outline theme-accent">
+            <a th:href="@{/admin/users/editor/{id}(id=${user.id})}" sec:authorize="hasRole('ADMIN')" class="btn-outline theme-accent">
                 edit
             </a>
         </td>
     </tr>
     </tbody>
 </table>
-<a th:href="@{/movies}" class="btn-outline theme-accent">
+<a th:href="@{/movies}" sec:authorize="hasRole('ADMIN')" class="btn-outline theme-accent">
     Go back
 </a>
 </div>

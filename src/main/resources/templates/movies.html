@@ -21,13 +21,14 @@
                 </a>
                 </b>
             </span>
-            </div>
+
             <form th:action="@{/logout}"
                   method="post"
                   style="display:inline; margin-left:10px">
                 <input type="hidden" name="${_csrf.parameterName}"/>
                 <button type="submit" class="btn-subtle theme-accent">Logout</button>
             </form>
+            </div>
         </div>
 
     <h1>List of Movies</h1>
@@ -50,7 +51,7 @@
                 <td th:text="${movie.year}"></td>
                 <td th:text="${movie.director}"></td>
                 <td>
-                    <form th:action="@{/admin/delete/{id}(id=${movie.id})}" method="post"
+                    <form th:action="@{/movies/delete/{id}(id=${movie.id})}" method="post"
                           onsubmit="return confirm('Delete this movie?');">
                         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
                     <button type="submit" class="btn-outline theme-accent">Delete</button>

@@ -8,7 +8,7 @@
 </head>
 
 <body>
-<div class="conteiner">
+<div class="conteiner-fluid">
 
     <div sec:authorize="isAuthenticated()" class="d-flex flex-row-reverse pb-3 mb-4">
         <div class="p-2 pb-3 mb-4">
@@ -70,7 +70,7 @@
     </tr>
     </tbody>
 </table>
-    <a th:href="@{/admin}" class="btn-outline theme-accent">
+    <a th:href="@{/movies}" class="btn-outline theme-accent">
         Go back
     </a>
 <a th:href="@{/admin/users/new}" class="btn-solid theme-accent">

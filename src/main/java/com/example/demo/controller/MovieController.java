@@ -40,7 +40,7 @@ public class MovieController {
 
     @GetMapping("/admin")
     public String homeAdmin() {
-        return "redirect:/movies";
+        return "redirect:/admin/users";
     }
 
     @GetMapping("/movies")
